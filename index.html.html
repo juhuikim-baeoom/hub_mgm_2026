@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>너도나도 친구초대 | 허브원격평생교육원</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  /* ===== 라인아트 블루 테마 ===== */
+  :root{
+    --blue:#2b4cf0;
+    --blue-deep:#1f37cf;
+    --blue-dark:#15205a;
+    --yellow:#ffe145;
+    --orange:#f2641e;
+    --orange-deep:#d4520f;
+    --ink:#1a1a1a;          /* 라인아트 외곽선 / 텍스트 */
+    --sub:#5b6473;
+    --cream:#f3f4f8;
+    --line:#e6e8f0;
+    --surface:#ffffff;
+    --radius:18px;
+    --maxw:480px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#c3c9e2}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;
+  }
+  img,svg{display:block;max-width:100%}
+  .page{max-width:var(--maxw);margin:0 auto;background:var(--surface);min-height:100vh;box-shadow:0 0 60px rgba(0,0,0,.14)}
+
+  section{padding:46px 22px}
+
+  .eyebrow{font-size:13px;font-weight:800;color:var(--blue);text-align:center;letter-spacing:.5px}
+  h1{font-size:30px;font-weight:900;text-align:center;letter-spacing:-1.2px;line-height:1.2}
+  h2{font-size:23px;font-weight:900;text-align:center;letter-spacing:-.8px;line-height:1.3;color:var(--ink)}
+  .lead{font-size:14px;color:var(--sub);text-align:center;font-weight:600;margin-top:12px;line-height:1.65}
+
+  /* 버튼 */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    border:2.5px solid var(--ink);border-radius:14px;padding:16px;font-size:15px;font-weight:800;
+    background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .12s ease;
+  }
+  .btn svg{width:18px;height:18px}
+  .btn.primary{background:var(--orange-deep);color:#fff;box-shadow:4px 5px 0 rgba(26,26,26,.18)}
+  .btn.kakao{background:#fae100;color:#3a1d1d;box-shadow:4px 5px 0 rgba(26,26,26,.18)}
+  .btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(26,26,26,.18)}
+  .btn-row{display:flex;gap:10px}
+
+  /* ===== 히어로 ===== */
+  .hero{background:var(--blue);position:relative;overflow:hidden;text-align:center;padding:42px 22px 52px}
+  .hero .eyebrow{color:#dfe6ff}
+  .hero .badge{
+    display:inline-block;border:2.5px solid #fff;border-radius:999px;color:#fff;
+    font-size:13px;font-weight:800;letter-spacing:3px;padding:9px 22px;
+  }
+  .hero h1{color:#fff;margin-top:20px;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--blue-dark);font-size:40px;letter-spacing:-2px}
+  .hero .lead{color:#e7ecff;margin-top:16px}
+  .pmark{position:absolute;font-weight:900;color:rgba(255,255,255,.10);pointer-events:none}
+
+  .visual{position:relative;margin:26px 0 28px;min-height:210px}
+  .bubble{
+    position:absolute;background:#fff;color:var(--blue-deep);z-index:3;
+    font-size:13px;font-weight:900;padding:8px 13px;border-radius:14px;line-height:1.35;text-align:left;
+    border:2.5px solid var(--ink);box-shadow:3px 4px 0 rgba(26,26,26,.16);max-width:46%;
+  }
+  .bubble .who{display:block;font-size:10px;font-weight:800;letter-spacing:.2px;color:var(--sub);margin-bottom:1px}
+  .bubble::after{content:"";position:absolute;width:0;height:0;border:8px solid transparent}
+  .bubble.b1{left:12px;top:2px}
+  .bubble.b1::after{left:50%;margin-left:-8px;bottom:-16px;border-top-color:var(--ink);border-bottom:0}
+  .bubble.b2{right:12px;top:2px;background:var(--yellow)}
+  .bubble.b2 .who{color:#7a5c00}
+  .bubble.b2::after{left:50%;margin-left:-8px;bottom:-16px;border-top-color:var(--ink);border-bottom:0}
+  .coin{position:absolute}
+
+  /* ===== 혜택 카드 ===== */
+  .benefit h2 .em{color:var(--blue)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;position:relative}
+  .arrow{
+    position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;
+    background:var(--orange);color:#fff;border:2.5px solid var(--ink);
+    font-size:12px;font-weight:900;padding:8px 11px;border-radius:999px;white-space:nowrap;box-shadow:2px 3px 0 rgba(26,26,26,.18);
+  }
+  .card{border:2.5px solid var(--ink);border-radius:var(--radius);padding:20px 14px 22px;text-align:center;background:var(--surface);box-shadow:4px 5px 0 rgba(26,26,26,.1)}
+  .card.mine{background:#eef2ff}
+  .card.friend{background:#fff7da}
+  .chip{
+    display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;
+    font-size:12px;font-weight:800;color:var(--ink);background:#fff;
+  }
+  .card .thumb{margin:16px auto 14px;width:74px;height:74px;display:grid;place-items:center}
+  .amt{font-size:27px;font-weight:900;letter-spacing:-1px;color:var(--ink)}
+  .amt small{font-size:15px;font-weight:800}
+  .card .note{font-size:12px;color:var(--sub);font-weight:700;margin-top:10px;line-height:1.55}
+
+  /* ===== 무제한 증정 ===== */
+  .unlim .eyebrow{color:var(--blue)}
+  .ex{border:2.5px solid var(--ink);border-radius:var(--radius);padding:20px;text-align:center;background:var(--cream);box-shadow:4px 5px 0 rgba(26,26,26,.08)}
+  .ex + .ex{margin-top:14px}
+  .ppl{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px}
+  .av{width:44px;height:44px;flex:none}
+  .ppl .x{color:var(--blue);font-weight:900;font-size:18px;margin:0 2px}
+  .ppl .more{color:var(--sub);font-weight:900;font-size:18px}
+  .ex .when{font-size:13px;font-weight:800;color:var(--sub)}
+  .ex .total{font-size:27px;font-weight:900;letter-spacing:-1px;margin-top:5px;color:var(--blue-deep)}
+  .ex.big{background:#fff;}
+  .ex.big .total{color:var(--orange)}
+  .friend-remind{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:13px;font-weight:800;color:var(--ink);line-height:1.45;text-align:center}
+  .friend-remind svg{width:18px;height:18px;flex:none}
+  .friend-remind b{color:var(--orange-deep);font-weight:900}
+
+  /* ===== 참여방법 ===== */
+  .steps{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+  .step{
+    border:2.5px solid var(--ink);border-radius:var(--radius);padding:14px;background:#fff;
+    display:grid;grid-template-columns:auto auto 1fr;gap:11px;align-items:center;box-shadow:3px 4px 0 rgba(26,26,26,.08);
+  }
+  .step .sp{
+    background:var(--blue);color:#fff;font-size:11px;font-weight:900;border:2px solid var(--ink);
+    border-radius:11px;padding:9px 6px;text-align:center;width:48px;line-height:1.3;flex:none;
+  }
+  .step .role{
+    background:var(--yellow);border:2px solid var(--ink);border-radius:11px;
+    font-size:11px;font-weight:900;color:var(--ink);text-align:center;padding:9px 6px;width:62px;line-height:1.3;flex:none;
+  }
+  .step .txt{font-size:13px;font-weight:700;line-height:1.5}
+  .step .hint{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.45}
+  .sub-note{font-size:12px;color:var(--sub);font-weight:700;margin-top:14px;line-height:1.5;text-align:center}
+  .payout{display:flex;align-items:center;gap:10px;margin-top:16px;background:#fff7da;border:2.5px solid var(--ink);border-radius:var(--radius);padding:14px 16px;font-size:13px;font-weight:800;color:var(--ink);line-height:1.5;box-shadow:3px 4px 0 rgba(26,26,26,.08)}
+  .payout svg{width:26px;height:26px;flex:none}
+  .payout b{color:var(--orange-deep);font-weight:900}
+  .share-box{background:var(--blue);border:2.5px solid var(--ink);border-radius:var(--radius);padding:20px;margin-top:20px;text-align:center;box-shadow:4px 5px 0 rgba(26,26,26,.16)}
+  .share-box .q{font-size:15px;font-weight:900;color:#fff;margin-bottom:14px}
+
+  /* ===== 유의사항 ===== */
+  .notice{background:var(--cream)}
+  .notice h2{text-align:left;font-size:18px}
+  .notice ul{list-style:none;margin-top:16px}
+  .notice li{font-size:12.5px;color:var(--sub);font-weight:600;line-height:1.65;padding-left:20px;position:relative}
+  .notice li + li{margin-top:10px}
+  .notice li .n{position:absolute;left:0;color:var(--blue);font-weight:900}
+  .notice li .x{color:#9aa3b2}
+  .foot-brand{margin-top:28px;padding-top:20px;border-top:2px solid var(--line);text-align:center;font-size:12px;font-weight:800;color:#a6adbe;letter-spacing:.3px}
+
+  @media (max-width:520px){.page{box-shadow:none}}
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== 히어로 ===== -->
+    <section class="hero">
+      <span class="pmark" style="font-size:58px;left:6px;top:14px">+</span>
+      <span class="pmark" style="font-size:44px;right:14px;top:8px">₩</span>
+      <span class="pmark" style="font-size:36px;right:40px;bottom:140px">+</span>
+
+      <span class="badge">친구초대 이벤트</span>
+      <h1>너도나도<br>친구초대</h1>
+      <p class="lead">초대할 때마다 나는 2만원 상품권, 무제한으로! 
+<br>초대받은 친구도 1만원 상품권 + 5% 할인쿠폰을 받아요.</p>
+
+      <div class="visual">
+        <span class="bubble b1"><span class="who">친구 초대하면</span>2만원 상품권</span>
+        <span class="bubble b2"><span class="who">초대받고 가입하면</span>1만원 + 5%할인쿠폰</span>
+
+        <!-- 중앙 일러스트: 두 친구가 상품권을 주고받는 장면 -->
+        <svg viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;margin:40px auto 0" aria-hidden="true">
+          <!-- 반짝 -->
+          <path d="M28 26l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M330 40l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z" fill="#fff" stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="180" cy="34" r="4" fill="#ffe145" stroke="#1a1a1a" stroke-width="2"/>
+
+          <!-- 왼쪽 사람 (나) -->
+          <g stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round">
+            <path d="M40 210 V170 a30 30 0 0 1 60 0 V210 Z" fill="#fff"/>
+            <circle cx="70" cy="100" r="30" fill="#ffd9a8"/>
+          </g>
+          <circle cx="62" cy="98" r="3.2" fill="#1a1a1a"/>
+          <circle cx="79" cy="98" r="3.2" fill="#1a1a1a"/>
+          <path d="M60 108 Q70 117 80 108" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+          <!-- 오른쪽 사람 (친구) -->
+          <g stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round">
+            <path d="M260 210 V170 a30 30 0 0 1 60 0 V210 Z" fill="#ffe145"/>
+            <circle cx="290" cy="100" r="30" fill="#ffd9a8"/>
+          </g>
+          <circle cx="282" cy="98" r="3.2" fill="#1a1a1a"/>
+          <circle cx="299" cy="98" r="3.2" fill="#1a1a1a"/>
+          <path d="M281 108 Q291 117 301 108" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+          <!-- 팔 (상품권 쪽으로) -->
+          <path d="M96 168 L150 78" stroke="#1a1a1a" stroke-width="17" stroke-linecap="round"/>
+          <path d="M96 168 L150 78" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+          <path d="M264 168 L210 78" stroke="#1a1a1a" stroke-width="17" stroke-linecap="round"/>
+          <path d="M264 168 L210 78" stroke="#ffe145" stroke-width="11" stroke-linecap="round"/>
+
+          <!-- 할인쿠폰 (친구용, 상품권 밖으로 노출) -->
+          <g transform="rotate(12 236 106)">
+            <rect x="210" y="89" width="52" height="34" rx="7" fill="#f2641e" stroke="#1a1a1a" stroke-width="3"/>
+            <text x="236" y="111" text-anchor="middle" font-family="Pretendard" font-size="15" font-weight="900" fill="#fff">5%</text>
+          </g>
+
+          <!-- 상품권 (가운데, 들어올린 중) -->
+          <g transform="rotate(-6 180 68)">
+            <rect x="138" y="42" width="84" height="52" rx="9" fill="#fff" stroke="#1a1a1a" stroke-width="3.4"/>
+            <circle cx="161" cy="68" r="15" fill="#ffe145" stroke="#1a1a1a" stroke-width="2.6"/>
+            <text x="161" y="74" text-anchor="middle" font-family="Pretendard" font-size="16" font-weight="900" fill="#1a1a1a">₩</text>
+            <path d="M184 56 H210" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M184 68 H208" stroke="#c7ccda" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M184 80 H202" stroke="#c7ccda" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+
+          <!-- 손 (상품권 양 끝) -->
+          <circle cx="150" cy="78" r="9.5" fill="#ffd9a8" stroke="#1a1a1a" stroke-width="3"/>
+          <circle cx="210" cy="78" r="9.5" fill="#ffd9a8" stroke="#1a1a1a" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <button class="btn primary" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>
+        내 초대 링크 복사하기
+      </button>
+    </section>
+
+    <!-- ===== 혜택 ===== -->
+    <section class="benefit">
+      <h2>초대한 나도, <span class="em">초대받은 친구</span>도</h2>
+      <p class="lead">두 사람 모두에게 혜택을 드려요</p>
+      <div class="cards">
+        <div class="arrow">초대 ▶</div>
+        <div class="card mine">
+          <span class="chip">초대한 나</span>
+          <div class="thumb">
+            <svg viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="20" width="62" height="40" rx="7" fill="#a9b8ff" stroke="#1a1a1a" stroke-width="3"/>
+              <circle cx="26" cy="40" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+              <text x="26" y="46" text-anchor="middle" font-family="Pretendard" font-size="13" font-weight="900" fill="#1a1a1a">₩</text>
+              <path d="M44 33 H60" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M44 43 H56" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="amt">20,000<small>원</small></div>
+          <p class="note">신세계 상품권<br>초대할 때마다 <b style="color:var(--orange-deep)">무제한</b> 지급!</p>
+        </div>
+        <div class="card friend">
+          <span class="chip">초대받은 친구</span>
+          <div class="thumb">
+            <svg viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- 뒤: 상품권 -->
+              <g transform="rotate(-9 31 27)">
+                <rect x="8" y="11" width="46" height="32" rx="5" fill="#a9b8ff" stroke="#1a1a1a" stroke-width="2.8"/>
+                <circle cx="21" cy="27" r="8" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+                <text x="21" y="31" text-anchor="middle" font-family="Pretendard" font-size="10" font-weight="900" fill="#1a1a1a">₩</text>
+                <path d="M34 23 H48" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M34 32 H45" stroke="#5b6bd6" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- 앞: 5% 할인쿠폰 티켓 -->
+              <g transform="rotate(7 46 51)">
+                <rect x="23" y="39" width="47" height="26" rx="5" fill="#f2641e" stroke="#1a1a1a" stroke-width="2.8"/>
+                <path d="M41 41 V63" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+                <text x="56" y="56" text-anchor="middle" font-family="Pretendard" font-size="13" font-weight="900" fill="#fff">5%</text>
+                <circle cx="23" cy="52" r="4" fill="#fff7da"/>
+                <circle cx="70" cy="52" r="4" fill="#fff7da"/>
+              </g>
+            </svg>
+          </div>
+          <div class="amt">10,000<small>원</small></div>
+          <p class="note">신세계 상품권 + 5% 할인쿠폰<br>가입 시 자동 발급</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 무제한 증정 ===== -->
+    <section class="unlim">
+      <p class="eyebrow">친구를 초대할 때마다</p>
+      <h2 style="margin-top:8px">상품권 무제한 증정!</h2>
+      <div style="margin-top:24px">
+        <div class="ex">
+          <div class="ppl">
+            <svg class="av" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#a9b8ff" stroke="#1a1a1a" stroke-width="3"/><circle cx="22" cy="17" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><path d="M10 36a12 12 0 0124 0" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/></svg>
+            <span class="x">×</span>
+            <svg class="av" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#ffe145" stroke="#1a1a1a" stroke-width="3"/><circle cx="22" cy="17" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><path d="M10 36a12 12 0 0124 0" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/></svg>
+          </div>
+          <div class="when">1명 초대할 때마다</div>
+          <div class="total">총 20,000원</div>
+        </div>
+        <div class="ex big">
+          <div class="ppl">
+            <svg class="av" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#a9b8ff" stroke="#1a1a1a" stroke-width="3"/><circle cx="22" cy="17" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><path d="M10 36a12 12 0 0124 0" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/></svg>
+            <span class="x">×</span>
+            <svg class="av" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#ffe145" stroke="#1a1a1a" stroke-width="3"/><circle cx="22" cy="17" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><path d="M10 36a12 12 0 0124 0" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/></svg>
+            <svg class="av" viewBox="0 0 44 44" fill="none" aria-hidden="true" style="margin-left:-20px"><circle cx="22" cy="22" r="20" fill="#f2641e" stroke="#1a1a1a" stroke-width="3"/><circle cx="22" cy="17" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><path d="M10 36a12 12 0 0124 0" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/></svg>
+            <svg class="av" viewBox="0 0 44 44" fill="none" aria-hidden="true" style="margin-left:-20px"><circle cx="22" cy="22" r="20" fill="#a9b8ff" stroke="#1a1a1a" stroke-width="3"/><circle cx="22" cy="17" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><path d="M10 36a12 12 0 0124 0" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/></svg>
+            <span class="more">…</span>
+          </div>
+          <div class="when">예) 10명 초대 시</div>
+          <div class="total">총 200,000원</div>
+        </div>
+      </div>
+      <p class="friend-remind"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffe145" stroke="#1a1a1a" stroke-width="2.2"/><path d="M8 12l3 3 5-6" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>물론, 초대받은 친구도 <b>1만원 상품권 + 5% 할인쿠폰</b>을 함께 받아요</p>
+    </section>
+    <!-- ===== 참여방법 ===== -->
+    <section>
+      <h2>이렇게 참여하세요</h2>
+      <div class="steps">
+        <div class="step"><span class="sp">STEP<br>01</span><span class="role">허브<br>수강생</span><span class="txt">내 초대 링크를 복사해 친구에게 공유하세요</span></div>
+        <div class="step"><span class="sp">STEP<br>02</span><span class="role">초대받은<br>친구</span><span class="txt">친구가 링크로 가입하면 추천인 ID가 자동 등록돼요<span class="hint">(링크 없이 ID만 받았다면, 가입 시 추천인 ID 직접 입력)</span></span></div>
+        <div class="step"><span class="sp">STEP<br>03</span><span class="role">초대받은<br>친구</span><span class="txt">친구가 5과목 이상 수강신청을 완료해요</span></div>
+        <div class="step"><span class="sp">STEP<br>04</span><span class="role">모두<br>혜택</span><span class="txt">나와 친구 모두 상품권을 받아요</span></div>
+      </div>
+      <div class="payout"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#ffe145" stroke="#1a1a1a" stroke-width="2.2"/><path d="M3 9h18M8 3v4M16 3v4" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/><path d="M8 14l3 3 5-6" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>상품권은 <b>초대받은 친구의 중간고사 기간 종료 후 10일 이내</b>에 지급돼요.</span></div>
+      <div class="share-box">
+        <div class="q">준비됐나요? 지금 친구에게 공유하세요</div>
+        <div class="btn-row">
+          <button class="btn primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>
+            링크 복사
+          </button>
+          <button class="btn kakao" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9-.2.7-.7 2.4-.8 2.8 0 .2.1.4.4.2.3-.2 2.6-1.8 3.6-2.5.5.1 1 .1 1.6.1 5 0 9-3.1 9-7s-4-7-9-7Z" fill="#3a1d1d"/></svg>
+            카톡 공유
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 유의사항 ===== -->
+    <section class="notice">
+      <h2>유의사항</h2>
+      <ul>
+        <li><span class="n">1.</span> 수강신청 월 기준 초대받은 친구가 총 5과목 이상 수강신청을 한 경우에만 적용됩니다. (면제 수강자 제외)<br><span class="x">※ 이전 월부터 해당월까지 총 누적 과목수가 5과목 이상인 경우에는 해당되지 않습니다.</span></li>
+        <li><span class="n">2.</span> 두 명이 서로 초대(맞초대)하는 경우, 중복 혜택 지급이 불가하며 부당한 방법으로 참여 적발 시, 모든 이벤트 혜택이 취소됩니다.</li>
+        <li><span class="n">3.</span> 본 이벤트는 2026년 00월 00일부터 신규 가입한 초대받은 친구에게 적용됩니다. (이전 신청하신 분들의 경우, 기존 이벤트 혜택이 적용됨)</li>
+        <li><span class="n">4.</span> 초대한 회원이 휴면 회원이거나 탈퇴 회원일 경우, 혜택 대상자에서 제외됩니다.</li>
+        <li><span class="n">5.</span> 상품권 지급액 5만원 초과시 제세공과금 22%가 발생되며, 제세공과금 납부를 위해 신분증 사본을 요청할 수 있습니다.</li>
+        <li><span class="n">6.</span> 상품권 교환기간이 지났을 경우 재발송은 불가능합니다.</li>
+        <li><span class="n">7.</span> 본 이벤트는 교육원 사정에 의해 사전 고지 없이 내용이 변경되거나 종료될 수 있습니다.</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>
